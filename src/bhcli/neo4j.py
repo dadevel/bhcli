@@ -10,7 +10,7 @@ from requests.auth import HTTPBasicAuth
 import click
 import requests
 
-from bloodhoundcli import data as resources  # type: ignore
+from bhcli import data as resources  # type: ignore
 
 NEO4J_URL = os.environ.get('NEO4J_URL') or 'http://localhost:7474'
 NEO4J_USERNAME = os.environ.get('NEO4J_USERNAME') or 'neo4j'

@@ -6,7 +6,7 @@ import sys
 
 import click
 
-from bloodhoundcli.neo4j import Database
+from bhcli.neo4j import Database
 
 PATTERN = re.compile(r'\$HEX\[([^]]+?)\]')
 

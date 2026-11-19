@@ -5,8 +5,8 @@ import sys
 
 import click
 
-from bloodhoundcli.hashcat import decode_password
-from bloodhoundcli.neo4j import Database
+from bhcli.hashcat import decode_password
+from bhcli.neo4j import Database
 
 EMPTY_LMHASH = 'aad3b435b51404eeaad3b435b51404ee'
 DISABLED_NTHASH = '31d6cfe0d16ae931b73c59d7e0c089c0'
@@ -83,7 +83,7 @@ def import_ntds_internal(neo4j: Database, domain: str, ntdsdb: dict[str, NtdsEnt
     print(f'updated {count} NT hashes')
 
     # the mapping is performed by rid instead of by samaccountname, because in some weird scenarios the latter is not unique
-    # see https://github.com/dadevel/bloodhoundcli/issues/9
+    # see https://github.com/dadevel/bhcli/issues/9
     count = sum(neo4j.execute(
         'UNWIND $rows AS row MATCH (c:Credential {objectid: row[0]}) MATCH (o {domain: row[1]}) WHERE (o:User OR o:Computer) AND o.objectid ENDS WITH ("-" + row[2]) MERGE (o)-[r:HasCredential]->(c) MERGE (c)-[s:AssignedTo]->(o) RETURN count(r) + count(s)',
         rows=[
@@ -174,7 +174,7 @@ def parse_ntds(file: TextIO) -> dict[str, NtdsEntry]:
 
         old_entry = result.get(new_entry['longname'])
         # this logic is necessary because in some weird scenarios the samaccountname is not unique
-        # see https://github.com/dadevel/bloodhoundcli/issues/9
+        # see https://github.com/dadevel/bhcli/issues/9
         if old_entry:
             if new_entry['nthash'] == DISABLED_NTHASH and old_entry['nthash'] != DISABLED_NTHASH:
                 pass

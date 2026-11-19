@@ -1,5 +1,5 @@
 [project]
-name = "bloodhoundcli"
+name = "bhcli"
 version = "0.1.35"
 description = ""
 authors = [{name = "dadevel",email = "dadevel@disroot.org"}]
@@ -12,11 +12,11 @@ dependencies = [
 ]
 
 [project.scripts]
-bloodhoundcli = "bloodhoundcli.main:main"
+bhcli = "bhcli.main:main"
 
 [build-system]
 requires = ["uv_build>=0.11.18,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-source-include = ["src/bloodhoundcli/data/**"]
+source-include = ["src/bhcli/data/**"]

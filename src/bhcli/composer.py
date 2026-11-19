@@ -7,8 +7,8 @@ from pathlib import Path
 
 import click
 
-from bloodhoundcli import data as resources  # type: ignore
-from bloodhoundcli import bhce
+from bhcli import data as resources  # type: ignore
+from bhcli import bhce
 
 PROJECT_NAME_PREFIX = 'bloodhound-'
 PROJECT_NAME_PATTERN = re.compile(r'^bloodhound-(.*?)_neo4j-data$')

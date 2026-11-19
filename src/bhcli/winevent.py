@@ -3,7 +3,7 @@ import sys
 
 import click
 
-from bloodhoundcli.neo4j import Database
+from bhcli.neo4j import Database
 
 LOGON_TYPE_TABLE = {
     0: 'system',

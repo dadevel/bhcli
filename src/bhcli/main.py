@@ -1,6 +1,6 @@
 import click
 
-from bloodhoundcli import bhce, composer, neo4j, hashcat, netexec, ntds, pwstats, winevent, adidns
+from bhcli import bhce, composer, neo4j, hashcat, netexec, ntds, pwstats, winevent, adidns
 
 
 @click.group()

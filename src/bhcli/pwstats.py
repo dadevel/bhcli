@@ -1,4 +1,4 @@
-from bloodhoundcli.neo4j import Database
+from bhcli.neo4j import Database
 
 import click
 

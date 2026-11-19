@@ -3,7 +3,7 @@ import csv
 
 import click
 
-from bloodhoundcli.neo4j import Database
+from bhcli.neo4j import Database
 
 
 @click.command(help='Import computers from ADIDNS CSV')

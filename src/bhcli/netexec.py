@@ -2,8 +2,8 @@ import sqlite3
 
 import click
 
-from bloodhoundcli.neo4j import Database
-from bloodhoundcli.util import nthash, md5
+from bhcli.neo4j import Database
+from bhcli.util import nthash, md5
 
 
 @click.command(help='Import local admin data from NetExec smb.db')
