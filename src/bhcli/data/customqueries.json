@@ -61,7 +61,7 @@
       ]
     },
     {
-      "name": "All valueable targets",
+      "name": "All valuable targets",
       "category": "Paths",
       "queryList": [
         {
@@ -381,7 +381,7 @@
       ]
     },
     {
-      "name": "Paths from standard groups to valueable targets (3 hops)",
+      "name": "Paths from standard groups to valuable targets (3 hops)",
       "category": "Escalation",
       "queryList": [
         {
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "name": "Paths from regular users to valueable targets (3 hops)",
+      "name": "Paths from regular users to valuable targets (3 hops)",
       "category": "Escalation",
       "queryList": [
         {
@@ -551,7 +551,7 @@
       ]
     },
     {
-      "name": "Computers in valueable groups (3 hops)",
+      "name": "Computers in valuable groups (3 hops)",
       "category": "NTLM Relaying",
       "queryList": [
         {
@@ -691,7 +691,7 @@
       ]
     },
     {
-      "name": "Valueable users that can be delegated",
+      "name": "Valuable users that can be delegated",
       "category": "Kerberos",
       "queryList": [
         {
@@ -970,7 +970,7 @@
       ]
     },
     {
-      "name": "Tag valueable groups (automated)",
+      "name": "Tag valuable groups (automated)",
       "category": "AD Post Processing",
       "enrich": true,
       "queryList": [
@@ -1003,7 +1003,7 @@
       ]
     },
     {
-      "name": "Tag members of valueable groups (automated, 5 hops)",
+      "name": "Tag members of valuable groups (automated, 5 hops)",
       "category": "AD Post Processing",
       "enrich": true,
       "queryList": [
@@ -1025,7 +1025,7 @@
       ]
     },
     {
-      "name": "Tag OUs containing valueable objects (automated)",
+      "name": "Tag OUs containing valuable objects (automated)",
       "category": "AD Post Processing",
       "enrich": true,
       "queryList": [
@@ -1503,7 +1503,7 @@
       ]
     },
     {
-      "name": "Paths from cracked passwords excluding T0 to valueable targets (3 hops)",
+      "name": "Paths from cracked passwords excluding T0 to valuable targets (3 hops)",
       "category": "Passwords",
       "queryList": [
         {
@@ -1553,7 +1553,7 @@
       ]
     },
     {
-      "name": "Valueable users with shared password",
+      "name": "Valuable users with shared password",
       "category": "Passwords",
       "queryList": [
         {
@@ -1954,7 +1954,7 @@
     },
     {
       "name": "Fix object names",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -1964,7 +1964,7 @@
     },
     {
       "name": "Link on-prem and cloud users",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -1974,7 +1974,7 @@
     },
     {
       "name": "Mark T0 objects",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -1984,7 +1984,7 @@
     },
     {
       "name": "Mark T0 roles",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -1993,8 +1993,8 @@
       ]
     },
     {
-      "name": "Mark valueable roles",
-      "category": "Azure Post Processing",
+      "name": "Mark valuable roles",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2004,7 +2004,7 @@
     },
     {
       "name": "Mark users with T0 roles (10 hops)",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2013,8 +2013,8 @@
       ]
     },
     {
-      "name": "Mark users with valueable roles (10 hops)",
-      "category": "Azure Post Processing",
+      "name": "Mark users with valuable roles (10 hops)",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2024,7 +2024,7 @@
     },
     {
       "name": "Mark owners of subscriptions as T0",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2033,8 +2033,18 @@
       ]
     },
     {
+      "name": "Mark objects with direct control over the tenant as valuable (e.g. AZMGGrantAppRoles)",
+      "category": "Azure/Entra Post Processing",
+      "queryList": [
+        {
+          "final": true,
+          "query": "MATCH p = (a)-[]->(:AZTenant) SET a.highvalue=true RETURN p"
+        }
+      ]
+    },
+    {
       "name": "Mark service principals with privileged MS Graph app role assignments",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2044,7 +2054,7 @@
     },
     {
       "name": "Mark apps that are running as T0 service principal",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2053,8 +2063,8 @@
       ]
     },
     {
-      "name": "Mark apps that are running as valueable service principal",
-      "category": "Azure Post Processing",
+      "name": "Mark apps that are running as valuable service principal",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2064,7 +2074,7 @@
     },
     {
       "name": "Mark owners of T0 applications",
-      "category": "Azure Post Processing",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2073,8 +2083,8 @@
       ]
     },
     {
-      "name": "Mark owners of valueable applications",
-      "category": "Azure Post Processing",
+      "name": "Mark owners of valuable applications",
+      "category": "Azure/Entra Post Processing",
       "queryList": [
         {
           "final": true,
@@ -2083,28 +2093,8 @@
       ]
     },
     {
-      "name": "Mark owners of any application as valueable",
-      "category": "Azure Post Processing",
-      "queryList": [
-        {
-          "final": true,
-          "query": "MATCH p = (n)-[:AZOwner|AZOwns]->(:AZApp) SET n.highvalue=true RETURN p"
-        }
-      ]
-    },
-    {
-      "name": "Mark objects with direct control over the tenant as valueable (e.g. AZMGGrantAppRoles)",
-      "category": "Azure Post Processing",
-      "queryList": [
-        {
-          "final": true,
-          "query": "MATCH p = (a)-[]->(:AZTenant) SET a.highvalue=true RETURN p"
-        }
-      ]
-    },
-    {
       "name": "Show T0",
-      "category": "Azure Escalation",
+      "category": "Azure/Entra Escalation",
       "queryList": [
         {
           "final": true,
@@ -2113,57 +2103,57 @@
       ]
     },
     {
-      "name": "Principals without Azure role but with RBAC role User Access Administrator (10 hops)",
-      "category": "Azure Escalation",
+      "name": "Paths into T0 (5 hops)",
+      "category": "Azure/Entra Escalation",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH (u) WHERE NOT EXISTS((u)-[:AZMemberOf|AZHasRole*1..10]->(:AZRole)) AND EXISTS((u)-[:AZUserAccessAdministrator]->()) RETURN u"
+          "query": "MATCH p = (a)-[r*1..5]->(b {tier: 0}) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "Paths into T0 (10 hops)",
-      "category": "Azure Escalation",
+      "name": "Paths to valuable targets excluding T0 (5 hops)",
+      "category": "Azure/Entra Escalation",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((a)-[r*1..10]->(b {tier: 0})) WHERE a<>b AND coalesce(a.tier, 2)<>0 RETURN p"
+          "query": "MATCH p = (a)-[*1..5]->(b {highvalue: true}) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "Paths to valueable targets (10 hops)",
-      "category": "Azure Escalation",
+      "name": "Owners of apps excluding T0",
+      "category": "Entra Escalation",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((a)-[r*1..10]->(b {highvalue: true})) WHERE a<>b AND (NOT a.highvalue OR a.highvalue IS NULL) RETURN p"
+          "query": "MATCH p = (a)-[:AZOwner|AZOwns]->(:AZApp) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "Paths to high value roles (10 hops)",
-      "category": "Azure Escalation",
+      "name": "Owners of groups excluding T0",
+      "category": "Entra Escalation",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((m)-[*1..10]->(n:AZRole)) WHERE n.displayname =~ '(?i)Global Administrator|User Administrator|Cloud Application Administrator|Authentication Policy Administrator|Exchange Administrator|Helpdesk Administrator|Privileged Authentication Administrator' AND NOT m = n RETURN p"
+          "query": "MATCH p = (a)-[:AZOwner|AZOwns]->(:AZGroup) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "Paths from applications to high value targets (10 hops)",
-      "category": "Azure Escalation",
+      "name": "Paths from guests to valuable objects (3 hops)",
+      "category": "Entra Escalation",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((m:AZApp)-[r*1..10]->(n {highvalue: true})) WHERE none(r IN relationships(p) WHERE type(r) = 'GetChanges') AND none(r in relationships(p) WHERE type(r) = 'GetChangesAll') AND NOT m = n RETURN p"
+          "query": "MATCH p = shortestPath((a:AZUser {enabled: true, usertype:'Guest'})-[*1..3]->(b {highvalue: true})) WHERE a<>b RETURN p"
         }
       ]
     },
     {
-      "name": "Paths to VMs excluding T0 (3 hops)",
+      "name": "Shortest paths to VMs excluding T0 (3 hops)",
       "category": "Azure Escalation",
       "queryList": [
         {
@@ -2173,7 +2163,7 @@
       ]
     },
     {
-      "name": "Paths to key vaults excluding T0 (3 hops)",
+      "name": "Shortest paths to key vaults excluding T0 (3 hops)",
       "category": "Azure Escalation",
       "queryList": [
         {
@@ -2183,7 +2173,7 @@
       ]
     },
     {
-      "name": "Paths to ressource groups excluding T0 (3 hops)",
+      "name": "Shortest paths to ressource groups excluding T0 (3 hops)",
       "category": "Azure Escalation",
       "queryList": [
         {
@@ -2193,7 +2183,7 @@
       ]
     },
     {
-      "name": "Paths to subscriptions excluding T0 (3 hops)",
+      "name": "Shortest paths to subscriptions excluding T0 (3 hops)",
       "category": "Azure Escalation",
       "queryList": [
         {
@@ -2203,38 +2193,39 @@
       ]
     },
     {
-      "name": "Owners of groups",
+      "name": "Principals with Azure role User Access Administrator excluding Entra T0 (10 hops)",
       "category": "Azure Escalation",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = (n)-[:AZOwner|AZOwns]->(:AZGroup) RETURN p"
+          "query": "MATCH p = (u)-[:AZUserAccessAdministrator]->() WHERE coalesce(u.tier, 2)<>0 RETURN p"
         }
       ]
     },
+    ,
     {
-      "name": "Paths from principals without an Azure role but the RBAC role User Access Administrator to resources (10 hops)",
-      "category": "Azure Escalation",
+      "name": "Service principals with Entra role assignments (5 hops)",
+      "category": "Entra App",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = (u)-[:AZUserAccessAdministrator]->(t) WHERE NOT EXISTS((u)-[:AZMemberOf|AZHasRole*1..10]->(:AZRole)) RETURN u, p"
+          "query": "MATCH p = (:AZServicePrincipal {enabled: true})-[:AZHasRole|AZMemberOf*1..5]->(:AZRole) RETURN p"
         }
       ]
     },
     {
-      "name": "Paths from guests to valueable objects (3 hops)",
-      "category": "Azure Escalation",
+      "name": "Direct controllers of MS Graph",
+      "category": "Entra App",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((a:AZUser {enabled: true, usertype:'Guest'})-[*1..3]->(b {highvalue: true})) WHERE a<>b RETURN p"
+          "query": "MATCH p = ()-[r]->(:AZServicePrincipal {appdisplayname: 'Microsoft Graph'}) WHERE NOT r:AZRunAs AND NOT r:AZContains RETURN p"
         }
       ]
     },
     {
-      "name": "Service principals with MS Graph app role assignments",
-      "category": "Azure MS Graph",
+      "name": "Service principals with MS Graph app permissions (5 hops)",
+      "category": "Entra App",
       "queryList": [
         {
           "final": true,
@@ -2243,67 +2234,77 @@
       ]
     },
     {
-      "name": "Direct controllers of MS Graph",
-      "category": "Azure MS Graph",
+      "name": "Service principals with other app permissions (5 hops)",
+      "category": "Entra App",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = ()-[:AZAddOwner|AZAddSecret|AZAppAdmin|AZCloudAppAdmin|AZMGAddOwner|AZMGAddSecret|AZOwner|AZOwns]->(:AZServicePrincipal {appdisplayname: 'Microsoft Graph'}) RETURN p"
+          "query": "MATCH p = (:AZServicePrincipal {enabled: true})-[]->(s:AZServicePrincipal {enabled: true}) WHERE s.appdisplayname<>'Microsoft Graph' RETURN p"
         }
       ]
     },
     {
-      "name": "Shortest path to MS Graph (10 hops)",
-      "category": "Azure MS Graph",
+      "name": "Paths from users to apps excluding T0 (3 hops)",
+      "category": "Entra App",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((n)-[*1..10]->(g:AZServicePrincipal {appdisplayname: 'Microsoft Graph'})) WHERE n<>g RETURN p"
+          "query": "MATCH p = (a:AZUser {enabled: true})-[*1..3]->(b:AZApp {enabled: true}) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "Shortest path from users to service principals (10 hops)",
+      "name": "Paths from apps to valuable targets excluding T0 (3 hops)",
+      "category": "Entra App",
+      "queryList": [
+        {
+          "final": true,
+          "query": "MATCH p = (a:AZApp)-[r*1..3]->(b {highvalue: true})) WHERE coalesce(a.tier, 2)<>0 RETURN p"
+        }
+      ]
+    },
+    {
+      "name": "Paths from users to service principals excluding T0 (3 hops)",
+      "category": "Entra App",
+      "queryList": [
+        {
+          "final": true,
+          "query": "MATCH p = (a:AZUser {enabled: true})-[*1..3]->(b:AZServicePrincipal {enabled: true}) WHERE coalesce(a.tier, 2)<>0 AND b.serviceprincipaltype<>'ManagedIdentity' RETURN p"
+        }
+      ]
+    },
+    {
+      "name": "Paths from service principals to valuable targets excluding T0 (3 hops)",
+      "category": "Entra App",
+      "queryList": [
+        {
+          "final": true,
+          "query": "MATCH p = (a:AZServicePrincipal {enabled: true})-[*1..3]->({highvalue: true}) WHERE a.serviceprincipaltype<>'ManagedIdentity' AND coalesce(a.tier, 2)<>0 RETURN p"
+        }
+      ]
+    },
+    {
+      "name": "Paths from users to managed identities excluding T0 (3 hops)",
       "category": "Azure Managed Identity",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((:AZUser {enabled: true})-[*1..10]->(:AZServicePrincipal {enabled: true})) RETURN p"
+          "query": "MATCH p = (a:AZUser {enabled: true})-[*1..3]->(b:AZServicePrincipal {enabled: true, serviceprincipaltype: 'ManagedIdentity'}) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "Shortest path from users to managed identities (10 hops)",
+      "name": "Paths from managed identities to valuable targets excluding T0 (3 hops)",
       "category": "Azure Managed Identity",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((:AZUser {enabled: true})-[*1..10]->(:AZServicePrincipal {enabled: true, serviceprincipaltype: 'ManagedIdentity'})) RETURN p"
+          "query": "MATCH p = (a:AZServicePrincipal {enabled: true, serviceprincipaltype: 'ManagedIdentity'})-[*1..3]->(b {highvalue: true}) WHERE coalesce(a.tier, 2)<>0 RETURN p"
         }
       ]
     },
     {
-      "name": "All service principals",
-      "category": "Azure Managed Identity",
-      "queryList": [
-        {
-          "final": true,
-          "query": "MATCH p = (:AZTenant)-[:AZContains*1..]->(:AZServicePrincipal {enabled: true}) RETURN p"
-        }
-      ]
-    },
-    {
-      "name": "All managed identities",
-      "category": "Azure Managed Identity",
-      "queryList": [
-        {
-          "final": true,
-          "query": "MATCH p = (:AZTenant)-[:AZContains*1..]->(:AZServicePrincipal {enabled: true, serviceprincipaltype: 'ManagedIdentity'}) RETURN p"
-        }
-      ]
-    },
-    {
-      "name": "Users in valueable roles synced from on-prem (10 hops)",
+      "name": "Users in valuable roles synced from on-prem (10 hops)",
       "category": "Azure Synchronization",
       "queryList": [
         {
@@ -2313,7 +2314,7 @@
       ]
     },
     {
-      "name": "Valueable Entra users synced with AD (10 hops)",
+      "name": "Valuable Entra users synced with AD (10 hops)",
       "category": "Azure Synchronization",
       "queryList": [
         {
@@ -2323,7 +2324,7 @@
       ]
     },
     {
-      "name": "Valueable AD users synced with Entra (10 hops)",
+      "name": "Valuable AD users synced with Entra (10 hops)",
       "category": "Azure Synchronization",
       "queryList": [
         {
@@ -2333,12 +2334,12 @@
       ]
     },
     {
-      "name": "Paths from users synced from on-prem to high value targets (10 hops)",
+      "name": "Paths from synced users to valuable targets (10 hops)",
       "category": "Azure Synchronization",
       "queryList": [
         {
           "final": true,
-          "query": "MATCH p = shortestPath((u:AZUser {enabled: true, onpremsyncenabled: true})-[*1..10]->(n {highvalue: true})) WHERE u<>n RETURN p"
+          "query": "MATCH p = (u:AZUser {enabled: true, onpremsyncenabled: true})-[*1..10]->(n {highvalue: true}) RETURN p"
         }
       ]
     },
