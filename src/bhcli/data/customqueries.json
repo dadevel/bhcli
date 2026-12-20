@@ -1988,7 +1988,7 @@
       "queryList": [
         {
           "final": true,
-          "query": "MATCH (r:AZRole) WHERE r.displayname =~ '(?i)Application Administrator|Application Developer|Cloud Application Administrator|Conditional Access Administrator|Directory Synchronization Accounts|Domain Name Administrator|External Identity Provider Administrator|Global Administrator|Hybrid Identity Administrator|Intune Administrator|Partner Tier2 Support|Privileged Authentication Administrator|Privileged Role Administrator|Security Administrator' SET r.tier=0, r.highvalue=true RETURN r"
+          "query": "MATCH (r:AZRole) WHERE r.displayname =~ '(?i)Application Administrator|Application Developer|Cloud Application Administrator|Conditional Access Administrator|Directory Synchronization Accounts|Domain Name Administrator|External Identity Provider Administrator|Global Administrator|Hybrid Identity Administrator|Intune Administrator|Partner Tier2 Support|Privileged Authentication Administrator|Privileged Role Administrator|Security Administrator|Tenant Governance Administrator' SET r.tier=0, r.highvalue=true RETURN r"
         }
       ]
     },
